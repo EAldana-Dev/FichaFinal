@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha Final</title>
+<meta name="claude:search" content="Ficha Final es un roguelite de disparos en vista cenital y pixel art que ocupa toda la pantalla: atrapado dentro de las máquinas de un arcade cerrado, avanzas por cabinas infinitas donde estallan eventos como apagones, TILT o lluvias de fichas. Tiene menú principal, inventario y una mesa de crafteo de 3x3 para crear objetos y cartuchos que te transforman en personajes del arcade. Parecido a juegos twin-stick de mazmorras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wrap">
+ <div id="stage">
+  <canvas id="cv" tabindex="0" aria-label="Ficha Final"></canvas>
+  <div id="craft" class="ov" role="dialog" aria-label="Mesa de crafteo">
+   <div class="box">
+    <h2>MESA DE CRAFTEO</h2>
+    <div class="inv" id="inv"></div>
+    <div class="table"><div class="g3" id="g3"></div><div class="arrow">&rarr;</div><button class="slot out" id="out" aria-label="Resultado"></button></div>
+    <div class="desc" id="desc"></div>
+    <div class="trade" id="trade"></div>
+    <div class="btns"><button class="btn alt" id="clr">Vaciar</button><button class="btn alt" id="toInv">Inventario (I)</button><button class="btn" id="cls">Volver (E)</button></div>
+    <div class="tip" id="ctip"></div>
+   </div>
+   <div class="box"><h2>LIBRO DE RECETAS</h2><div id="book"></div></div>
+   <div class="box eq" id="eq"></div>
+  </div>
+  <div id="invp" class="ov" role="dialog" aria-label="Inventario">
+   <div class="box"><h2>INVENTARIO</h2><h3>PASIVOS (SE GASTAN AL SUPERAR CABINAS)</h3><div class="cards" id="ipas"></div><h3>SINERGIAS</h3><div class="cards" id="isyn"></div></div>
+   <div class="box">
+    <h3 style="margin-top:0" id="ihotH">BOLSILLO (TECLAS 1-4)</h3><div class="hotrow" id="ihot"></div>
+    <h3>ESTADÍSTICAS</h3><div id="istat"></div>
+    <h3>RECURSOS</h3><div class="resrow" id="ires"></div>
+    <div class="btns"><button class="btn alt" id="toCraft">Craftear (E)</button><button class="btn" id="icls">Volver (I)</button></div>
+   </div>
+  </div>
+  <div id="got" aria-live="polite"></div>
+ </div>
+</div>
+
+<!-- Orden importante: cada archivo, al cargar, solo usa lo que definen los anteriores. -->
+<!-- Núcleo: configuración y puntos de extensión -->
+<script src="js/core/config.js"></script>
+<script src="js/core/registry.js"></script>
+<!-- Gráficos y datos del juego -->
+<script src="js/gfx/pixel.js"></script>
+<script src="js/gfx/sprites.js"></script>
+<script src="js/data/items.js"></script>
+<script src="js/data/bestiary.js"></script>
+<script src="js/data/texts.js"></script>
+<script src="js/data/world.js"></script>
+<!-- Servicios: guardado y sonido -->
+<script src="js/core/save.js"></script>
+<script src="js/core/audio.js"></script>
+<!-- Lógica del juego -->
+<script src="js/game/state.js"></script>
+<script src="js/game/feedback.js"></script>
+<script src="js/game/fichi.js"></script>
+<script src="js/game/collision.js"></script>
+<script src="js/game/player.js"></script>
+<script src="js/game/weapons.js"></script>
+<script src="js/game/enemies.js"></script>
+<script src="js/game/bosses.js"></script>
+<script src="js/game/bosses-extra.js"></script>
+<script src="js/game/room-events.js"></script>
+<script src="js/game/pickups.js"></script>
+<script src="js/game/crafting.js"></script>
+<script src="js/game/rooms.js"></script>
+<!-- Módulos opcionales (se enchufan con Bus y los registros; se pueden quitar) -->
+<script src="js/features/achievements.js"></script>
+<script src="js/features/minigames.js"></script>
+<script src="js/features/final.js"></script>
+<script src="js/features/ending.js"></script>
+<!-- Interfaz y dibujo -->
+<script src="js/ui/input.js"></script>
+<script src="js/ui/gamepad.js"></script>
+<script src="js/ui/hud.js"></script>
+<script src="js/ui/menus.js"></script>
+<script src="js/ui/screens.js"></script>
+<script src="js/ui/slots.js"></script>
+<script src="js/ui/options.js"></script>
+<script src="js/ui/room-render.js"></script>
+<script src="js/ui/actors.js"></script>
+<script src="js/ui/bosses-extra-draw.js"></script>
+<script src="js/ui/render.js"></script>
+<script src="js/ui/crafting.js"></script>
+<script src="js/ui/inventory.js"></script>
+<!-- Arranque -->
+<script src="js/main.js"></script>
+</body>
+</html>
